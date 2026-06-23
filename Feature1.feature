@@ -1,0 +1,21 @@
+﻿Feature: RESTful Booker API Test
+
+A complete test suite for the RESTful Booker API, covering various endpoints and scenarios to ensure the API functions as expected.
+
+Scenario: Health Check
+	Given the RESTful Booker API is running 
+	Then the health check should return status 201
+
+Scenario: Create Authentication Token
+	Given the RESTful Booker API is running
+	When I authenticate with username "admin" and password "password123"
+	Then I should receive a valid authentication token status 200
+	And the response should contain a valid token 
+
+Scenario: Create Booking
+	Given the RESTful Booker API is running
+	When I create a new booking with the following details:
+		| firstname | lastname | totalprice | depositpaid | checkin    | checkout   | additionalneeds |
+		| John      | Doe      |        150 | true        | 2024-06-01 | 2024-06-10 | Breakfast       |
+	Then the booking should be created successfully with status 200
+	And the response should contain the booking ID and details
