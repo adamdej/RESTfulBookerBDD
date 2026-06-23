@@ -11,8 +11,8 @@ namespace RESTfulBookerBDD
         private RestClient client;
         private RestResponse response;
         private const string BaseUrl = "https://restful-booker.herokuapp.com";
-        private string token;
-        private int bookingId;
+        private static string? token;
+        private static int bookingId;
 
         [Given("the RESTful Booker API is running")]
         public void GivenTheRESTfulBookerAPIIsRunning()
@@ -86,6 +86,34 @@ namespace RESTfulBookerBDD
             Assert.That(body["bookingid"], Is.Not.Null);
             bookingId = (int)body["bookingid"];
         }
+
+        [When("I request the booking using the booking ID")]
+        public void WhenIRequestTheBookingUsingTheBookingID()
+        {
+            var request = new RestRequest($"/booking/{bookingId}", Method.Get);
+            request.AddHeader("Accept", "application/json");
+            response = client.Execute(request);
+        }
+
+        [Then("the booking should be retrieved successfully with status {int}")]
+        public void ThenTheBookingShouldBeRetrievedSuccessfullyWithStatus(int p0)
+        {
+            Assert.That((int)response.StatusCode, Is.EqualTo(p0));
+        }
+
+        [Then("the response should contain the correct booking details")]
+        public void ThenTheResponseShouldContainTheCorrectBookingDetails()
+        {
+            var body = Newtonsoft.Json.JsonConvert.DeserializeObject<dynamic>(response.Content);
+            Assert.That(body["firstname"].ToString(), Is.EqualTo("John"));
+            Assert.That(body["lastname"].ToString(), Is.EqualTo("Doe"));
+            Assert.That((int)body["totalprice"], Is.EqualTo(150));
+            Assert.That((bool)body["depositpaid"], Is.EqualTo(true));
+            Assert.That(body["bookingdates"]["checkin"].ToString(), Is.EqualTo("2024-06-01"));
+            Assert.That(body["bookingdates"]["checkout"].ToString(), Is.EqualTo("2024-06-10"));
+            Assert.That(body["additionalneeds"].ToString(), Is.EqualTo("Breakfast"));
+        }
+
 
     }
 }
