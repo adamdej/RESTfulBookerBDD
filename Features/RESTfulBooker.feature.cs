@@ -11,7 +11,7 @@
 #region Designer generated code
 #pragma warning disable
 using Reqnroll;
-namespace RESTfulBookerBDD
+namespace RESTfulBookerBDD.Features
 {
     
     
@@ -27,10 +27,10 @@ namespace RESTfulBookerBDD
         
         private static string[] featureTags = ((string[])(null));
         
-        private static global::Reqnroll.FeatureInfo featureInfo = new global::Reqnroll.FeatureInfo(new global::System.Globalization.CultureInfo("en-US"), "", "RESTful Booker API Test", "\tA complete test suite for the RESTful Booker API, covering various scenarios to " +
+        private static global::Reqnroll.FeatureInfo featureInfo = new global::Reqnroll.FeatureInfo(new global::System.Globalization.CultureInfo("en"), "Features", "RESTful Booker API Test", "\tA complete test suite for the RESTful Booker API, covering various scenarios to " +
                 "ensure the API functions as expected.", global::Reqnroll.ProgrammingLanguage.CSharp, featureTags, InitializeCucumberMessages());
         
-#line 1 "Feature1.feature"
+#line 1 "RESTfulBooker.feature"
 #line hidden
         
         [global::NUnit.Framework.OneTimeSetUpAttribute()]
@@ -104,22 +104,56 @@ namespace RESTfulBookerBDD
             await testRunner.CollectScenarioErrorsAsync();
         }
         
+        public virtual async global::System.Threading.Tasks.Task FeatureBackgroundAsync()
+        {
+#line 5
+ #line hidden
+#line 6
+  await testRunner.GivenAsync("the RESTful Booker API is running", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
+#line hidden
+            global::Reqnroll.Table table1 = new global::Reqnroll.Table(new string[] {
+                        "firstname",
+                        "lastname",
+                        "totalprice",
+                        "depositpaid",
+                        "checkin",
+                        "checkout",
+                        "additionalneeds"});
+            table1.AddRow(new string[] {
+                        "John",
+                        "Doe",
+                        "150",
+                        "true",
+                        "2024-06-01",
+                        "2024-06-10",
+                        "Breakfast"});
+#line 7
+  await testRunner.WhenAsync("I create a new booking with the following details:", ((string)(null)), table1, "When ");
+#line hidden
+#line 10
+  await testRunner.ThenAsync("the booking should be created successfully with status 200", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+#line hidden
+#line 11
+  await testRunner.AndAsync("the response should contain the booking ID and details", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+        }
+        
         private static global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages InitializeCucumberMessages()
         {
-            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Feature1.feature.ndjson", 7);
+            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/RESTfulBooker.feature.ndjson", 9);
         }
         
         [global::NUnit.Framework.TestAttribute()]
-        [global::NUnit.Framework.DescriptionAttribute("Health Check")]
-        public async global::System.Threading.Tasks.Task HealthCheck()
+        [global::NUnit.Framework.DescriptionAttribute("The learning API landing page is accessible")]
+        public async global::System.Threading.Tasks.Task TheLearningAPILandingPageIsAccessible()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             string pickleIndex = "0";
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Health Check", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("The learning API landing page is accessible", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
-#line 5
+#line 13
  this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -129,10 +163,49 @@ namespace RESTfulBookerBDD
             else
             {
                 await this.ScenarioStartAsync();
-#line 6
+#line 5
+ await this.FeatureBackgroundAsync();
+#line hidden
+#line 14
+  await testRunner.GivenAsync("I open the RESTful Booker landing page", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
+#line hidden
+#line 15
+  await testRunner.ThenAsync("the page should identify RESTful Booker", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+#line hidden
+#line 16
+  await testRunner.AndAsync("the page should contain API learning content", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [global::NUnit.Framework.TestAttribute()]
+        [global::NUnit.Framework.DescriptionAttribute("Health Check")]
+        public async global::System.Threading.Tasks.Task HealthCheck()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            string pickleIndex = "1";
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Health Check", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
+            string[] tagsOfRule = ((string[])(null));
+            global::Reqnroll.RuleInfo ruleInfo = null;
+#line 18
+ this.ScenarioInitialize(scenarioInfo, ruleInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                await testRunner.SkipScenarioAsync();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 5
+ await this.FeatureBackgroundAsync();
+#line hidden
+#line 19
   await testRunner.GivenAsync("the RESTful Booker API is running", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 7
+#line 20
   await testRunner.ThenAsync("the health check should return status 201", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
@@ -145,11 +218,11 @@ namespace RESTfulBookerBDD
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            string pickleIndex = "1";
+            string pickleIndex = "2";
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Create Authentication Token", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
-#line 9
+#line 22
  this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -159,16 +232,19 @@ namespace RESTfulBookerBDD
             else
             {
                 await this.ScenarioStartAsync();
-#line 10
+#line 5
+ await this.FeatureBackgroundAsync();
+#line hidden
+#line 23
   await testRunner.GivenAsync("the RESTful Booker API is running", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 11
+#line 24
   await testRunner.WhenAsync("I authenticate with username \"admin\" and password \"password123\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 12
+#line 25
   await testRunner.ThenAsync("I should receive a valid authentication token status 200", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
-#line 13
+#line 26
   await testRunner.AndAsync("the response should contain a valid token", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
             }
@@ -181,11 +257,11 @@ namespace RESTfulBookerBDD
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            string pickleIndex = "2";
+            string pickleIndex = "3";
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Create Booking", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
-#line 15
+#line 28
  this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -195,10 +271,13 @@ namespace RESTfulBookerBDD
             else
             {
                 await this.ScenarioStartAsync();
-#line 16
+#line 5
+ await this.FeatureBackgroundAsync();
+#line hidden
+#line 29
   await testRunner.GivenAsync("the RESTful Booker API is running", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-                global::Reqnroll.Table table1 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table2 = new global::Reqnroll.Table(new string[] {
                             "firstname",
                             "lastname",
                             "totalprice",
@@ -206,7 +285,7 @@ namespace RESTfulBookerBDD
                             "checkin",
                             "checkout",
                             "additionalneeds"});
-                table1.AddRow(new string[] {
+                table2.AddRow(new string[] {
                             "John",
                             "Doe",
                             "150",
@@ -214,13 +293,13 @@ namespace RESTfulBookerBDD
                             "2024-06-01",
                             "2024-06-10",
                             "Breakfast"});
-#line 17
-  await testRunner.WhenAsync("I create a new booking with the following details:", ((string)(null)), table1, "When ");
+#line 30
+  await testRunner.WhenAsync("I create a new booking with the following details:", ((string)(null)), table2, "When ");
 #line hidden
-#line 20
+#line 33
   await testRunner.ThenAsync("the booking should be created successfully with status 200", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
-#line 21
+#line 34
   await testRunner.AndAsync("the response should contain the booking ID and details", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
             }
@@ -233,11 +312,11 @@ namespace RESTfulBookerBDD
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            string pickleIndex = "3";
+            string pickleIndex = "4";
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Get Created Booking", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
-#line 23
+#line 36
  this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -247,16 +326,19 @@ namespace RESTfulBookerBDD
             else
             {
                 await this.ScenarioStartAsync();
-#line 24
+#line 5
+ await this.FeatureBackgroundAsync();
+#line hidden
+#line 37
   await testRunner.GivenAsync("the RESTful Booker API is running", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 25
+#line 38
   await testRunner.WhenAsync("I request the booking using the booking ID", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 26
+#line 39
   await testRunner.ThenAsync("the booking should be retrieved successfully with status 200", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
-#line 27
+#line 40
   await testRunner.AndAsync("the response should contain the correct booking details", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
             }
@@ -269,11 +351,11 @@ namespace RESTfulBookerBDD
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            string pickleIndex = "4";
+            string pickleIndex = "5";
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Update Booking", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
-#line 29
+#line 42
  this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -283,13 +365,16 @@ namespace RESTfulBookerBDD
             else
             {
                 await this.ScenarioStartAsync();
-#line 30
+#line 5
+ await this.FeatureBackgroundAsync();
+#line hidden
+#line 43
   await testRunner.GivenAsync("the RESTful Booker API is running", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 31
+#line 44
   await testRunner.AndAsync("I have a valid authentication token", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-                global::Reqnroll.Table table2 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table3 = new global::Reqnroll.Table(new string[] {
                             "firstname",
                             "lastname",
                             "totalprice",
@@ -297,7 +382,7 @@ namespace RESTfulBookerBDD
                             "checkin",
                             "checkout",
                             "additionalneeds"});
-                table2.AddRow(new string[] {
+                table3.AddRow(new string[] {
                             "Jane",
                             "Smith",
                             "200",
@@ -305,14 +390,75 @@ namespace RESTfulBookerBDD
                             "2024-06-05",
                             "2024-06-15",
                             "Lunch"});
-#line 32
-  await testRunner.WhenAsync("I update the booking with the following details:", ((string)(null)), table2, "When ");
+#line 45
+  await testRunner.WhenAsync("I update the booking with the following details:", ((string)(null)), table3, "When ");
 #line hidden
-#line 35
+#line 48
   await testRunner.ThenAsync("the booking should be updated successfully with status 200", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
-#line 36
+#line 49
   await testRunner.AndAsync("the response should contain the updated booking details", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [global::NUnit.Framework.TestAttribute()]
+        [global::NUnit.Framework.DescriptionAttribute("Verify The Persisted Update")]
+        public async global::System.Threading.Tasks.Task VerifyThePersistedUpdate()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            string pickleIndex = "6";
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Verify The Persisted Update", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
+            string[] tagsOfRule = ((string[])(null));
+            global::Reqnroll.RuleInfo ruleInfo = null;
+#line 51
+ this.ScenarioInitialize(scenarioInfo, ruleInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                await testRunner.SkipScenarioAsync();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 5
+ await this.FeatureBackgroundAsync();
+#line hidden
+#line 52
+  await testRunner.GivenAsync("the RESTful Booker API is running", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
+#line hidden
+#line 53
+  await testRunner.AndAsync("I have a valid authentication token", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+                global::Reqnroll.Table table4 = new global::Reqnroll.Table(new string[] {
+                            "firstname",
+                            "lastname",
+                            "totalprice",
+                            "depositpaid",
+                            "checkin",
+                            "checkout",
+                            "additionalneeds"});
+                table4.AddRow(new string[] {
+                            "Jane",
+                            "Smith",
+                            "200",
+                            "false",
+                            "2024-06-05",
+                            "2024-06-15",
+                            "Lunch"});
+#line 54
+  await testRunner.WhenAsync("I update the booking with the following details:", ((string)(null)), table4, "When ");
+#line hidden
+#line 57
+  await testRunner.AndAsync("I request the updated booking using the booking ID", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 58
+  await testRunner.ThenAsync("the updated booking should be retrieved successfully with status 200", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+#line hidden
+#line 59
+  await testRunner.AndAsync("the response should contain the correct updated booking details", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
