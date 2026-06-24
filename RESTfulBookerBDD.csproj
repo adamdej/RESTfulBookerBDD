@@ -8,6 +8,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Include="run-tests.bat" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Allure.Reqnroll" Version="2.15.0" />
     <PackageReference Include="ExtentReports" Version="5.0.4" />
     <PackageReference Include="Gherkin" Version="41.0.0" />

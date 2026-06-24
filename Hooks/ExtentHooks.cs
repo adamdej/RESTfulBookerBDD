@@ -5,7 +5,9 @@ using RESTfulBookerBDD.Support;
 namespace RESTfulBookerBDD.Hooks
 {
     [Binding]
-    public sealed class ExtentHooks
+    public sealed class ExtentHooks // This class is responsible for integrating ExtentReports with SpecFlow scenarios.
+                                    // It creates a test entry in the report before each scenario,
+                                    // logs each step, and marks the scenario as passed or failed after execution.
     {
         private readonly ScenarioContext _context;
         private ExtentTest? _test;
@@ -15,7 +17,7 @@ namespace RESTfulBookerBDD.Hooks
             _context = context;
         }
 
-        [BeforeScenario(Order = -50)]
+        [BeforeScenario(Order = -50)]// This method runs before each scenario and initializes the ExtentTest instance for reporting.
         public void Before()
         {
             _test = ExtentReport.Instance.CreateTest(_context.ScenarioInfo.Title);

@@ -6,7 +6,11 @@ using RESTfulBookerBDD.Support;
 
 namespace RESTfulBookerBDD.Api
 {
-    public sealed class BookerApiClient
+    public sealed class BookerApiClient// This class is responsible for interacting with the RESTful Booker API.
+                                       // It provides methods to perform various API operations such as pinging the server, authenticating,
+                                       // creating bookings, retrieving bookings, updating bookings, and deleting bookings.
+                                       // Each method constructs the appropriate HTTP request, sends it to the API,
+                                       // and processes the response.
     {
         private readonly RestClient _client = new(TestSettings.Load().BaseUrl);
 
